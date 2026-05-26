@@ -1,0 +1,178 @@
+
+
+create database demo2;
+use demo2;
+
+create table roles(
+id_role int primary key auto_increment,
+role_name varchar(20)
+);
+
+create table users(
+id_user int primary key auto_increment,
+username varchar(40) NOT NULL UNIQUE,
+password varchar(40) NOT NULL,
+full_name varchar(70),
+role_id int,
+foreign key (role_id) references roles(id_role)
+);
+
+create table categories(
+id_category int primary key auto_increment,
+category_name varchar(40)
+);
+
+create table manufacturers(
+id_manufacturer int primary key auto_increment,
+manufacturer_name varchar(40)
+);
+
+create table suppliers(
+id_supplier int primary key auto_increment,
+supplier_name varchar(40)
+);
+
+create table units(
+id_unit int primary key auto_increment,
+unit_name varchar(40)
+);
+
+create table products(
+id_product int primary key auto_increment,
+product_name varchar(40),
+description text,
+price decimal(10, 2),
+quantity_in_stock int,
+discount decimal(5, 2),
+image_path varchar(255),
+category_id int,
+manufacturer_id int,
+supplier_id int,
+unit_id int,
+foreign key (category_id) references categories(id_category),
+foreign key (manufacturer_id) references manufacturers(id_manufacturer),
+foreign key (supplier_id) references suppliers(id_supplier),
+foreign key (unit_id) references units(id_unit)
+);
+
+create table order_statuses(
+id_status int primary key auto_increment,
+status_name varchar(40) not null
+);
+
+create table orders(
+id_order int primary key auto_increment,
+article varchar(40),
+pickup_adress varchar(50),
+order_date date,
+delivery_date date,
+status_id int,
+user_id int,
+foreign key (status_id) references order_statuses(id_status),
+foreign key (user_id) references users(id_user)
+);
+
+
+create table order_items(
+id_order_item int primary key auto_increment,
+order_id int,
+product_id int,
+quantity int
+);
+
+
+insert into roles(
+role_name) values
+('Администратор'),
+('Клиент'),
+('Менеджер'),
+('Гость');
+
+
+
+insert into users(
+username,
+password,
+full_name,
+role_id) values
+('admin', 'admin', 'Сторожук Данил Владиславович', 1),
+('client', 'client', 'Дементьева Алина Максимовна', 2),
+('manager', 'manager', 'Савельева Юлия Алексеевна', 3);
+
+
+insert into categories(
+category_name) values
+('Туфли'),
+('Ботинки'),
+('Сапоги');
+
+
+
+insert into manufacturers(
+manufacturer_name) values
+('Фабрика 1'),
+('Фабрика 2'),
+('Фабрика 3');
+
+
+insert into suppliers(
+supplier_name) values
+('ООО "Туфли""'),
+('ИП "Ботинки""'),
+('ООО "Сапоги""');
+
+
+insert into units(
+unit_name) values
+('пара'),
+('шт.');
+
+
+insert into products(
+product_name,
+description,
+price ,
+quantity_in_stock ,
+discount,
+image_path,
+category_id,
+manufacturer_id,
+supplier_id,
+unit_id) values
+('Туфли', 'Туфли удобные', 3500 , 45 , 5 , '1.jpg', 1, 1, 1,1),
+('Ботинки', 'Ботинки удобные', 5400 , 120 , 25 , '6.jpg', 2, 2, 2, 1),
+('Сапоги', 'Сапоги очень удобные', 12300 , 70 , 12 , '8.jpg', 3, 3, 3, 1);
+
+
+insert into order_statuses(
+status_name) values
+('Новый'),
+('В обработке'),
+('Отправлен'),
+('Доставлен'),
+('Завершен'),
+('Отменен');
+
+
+insert into orders(
+article,
+pickup_adress,
+order_date,
+delivery_date,
+status_id,
+user_id) values
+('ART-001', 'Монино, улица Сорокина 16', '2026-01-12', '2026-02-12',  3, 2),
+('ART-002', 'Мытищи, улица Новомосковская 76', '2026-02-12', '2026-03-04',  4, 2),
+('ART-003', 'Химки, улица Родионова 9', '2026-03-04', '2026-04-04',  5, 2),
+('ART-004', 'Люберцы, улица 3-е почтовое отделение 47к2', '2026-01-02', '2026-03-02',  2, 2);
+
+
+insert into order_items(
+order_id,
+product_id,
+quantity) values
+(1, 1, 21),
+(2, 2, 2),
+(3, 3, 32),
+(4, 1, 1);
+
